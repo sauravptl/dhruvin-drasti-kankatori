@@ -376,11 +376,11 @@
 
     .env-mandala-wrap {
       position: relative;
-      width: min(260px, 66vw);
+      width: min(300px, 78vw);
       aspect-ratio: 1;
       display: grid;
       place-items: center;
-      margin: 4px 0 18px;
+      margin: 4px 0 12px;
     }
 
     .env-mandala-svg {
@@ -388,8 +388,8 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: 0.85;
-      filter: drop-shadow(0 0 18px rgba(230, 194, 91, 0.28));
+      opacity: 0.72;
+      filter: drop-shadow(0 0 20px rgba(230, 194, 91, 0.28));
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -415,26 +415,18 @@
     .seal-btn {
       position: relative;
       z-index: 3;
-      width: 136px;
-      height: 136px;
-      border-radius: 50%;
-      border: 2.5px solid var(--gold-pale);
-      background:
-        radial-gradient(circle at 32% 28%, #f4d87c 0%, #c99728 45%, #8d6310 100%);
-      color: var(--maroon-deep);
+      width: min(244px, 64vw);
+      aspect-ratio: 879 / 833;
+      border: none;
+      background: transparent;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px;
-      box-shadow:
-        0 0 0 6px rgba(230, 194, 91, 0.18),
-        0 14px 40px rgba(0, 0, 0, 0.55),
-        inset 0 2px 6px rgba(255, 250, 225, 0.7),
-        inset 0 -4px 10px rgba(90, 52, 6, 0.45);
-      transition: transform 0.35s var(--ease-out-smooth), box-shadow 0.35s ease;
-      overflow: hidden;
+      padding: 0;
+      border-radius: 28px;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(230, 194, 91, 0.28));
+      transition: transform 0.35s var(--ease-out-smooth), filter 0.35s ease;
     }
 
     @supports (transition-timing-function: linear(0, 1)) {
@@ -444,30 +436,20 @@
     }
 
     .seal-btn:hover {
-      transform: scale(1.06);
-      box-shadow:
-        0 0 0 10px rgba(230, 194, 91, 0.25),
-        0 18px 46px rgba(0, 0, 0, 0.6),
-        inset 0 2px 8px rgba(255, 250, 225, 0.85);
+      transform: scale(1.055);
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 30px rgba(230, 194, 91, 0.42));
     }
 
     .seal-btn:active {
       transform: scale(0.97);
     }
 
-    .seal-btn::after {
-      content: "";
-      position: absolute;
-      inset: -20%;
-      background: linear-gradient(120deg, transparent 35%, rgba(255, 252, 232, 0.62) 50%, transparent 65%);
-      transform: translateX(-100%);
+    .seal-crest-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
       pointer-events: none;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .seal-btn::after {
-        animation: foil-sweep 3.8s ease-in-out infinite;
-      }
     }
 
     @keyframes foil-sweep {
@@ -1845,12 +1827,15 @@
   <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
   <!-- Floating Accessibility & Interactive Toolbar -->
+  <!-- Background Wedding Music -->
+  <audio id="bg-music" src="music.mp3" loop preload="metadata"></audio>
+
   <nav class="toolbar" aria-label="Invitation controls">
     <button type="button" id="motion-toggle" class="tb-btn" title="Pause or play animations">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
       <span class="tb-label">થોભો</span>
     </button>
-    <button type="button" id="sound-toggle" class="tb-btn" aria-pressed="false" title="Toggle festive chime & tanpura">
+    <button type="button" id="sound-toggle" class="tb-btn" aria-pressed="false" title="Play or pause wedding music">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       <span class="tb-label">સંગીત</span>
     </button>
@@ -1899,16 +1884,15 @@
         </svg>
 
         <button type="button" id="open-seal-btn" class="seal-btn" aria-label="Open wedding invitation — કંકોતરી ખોલો">
-          <span class="seal-monogram">D &amp; D</span>
-          <span class="seal-label">કંકોતરી ખોલો</span>
+          <img class="seal-crest-img" src="monogram.png" alt="Dhruvin and Drashti royal monogram crest" />
         </button>
       </div>
 
       <p class="env-couple">ચિ. ધ્રુવિન <span style="color:var(--gold-bright);">♥</span> ચિ. દ્રષ્ટિ</p>
       <p class="env-date">મંગળવાર તા. ૦૨-૦૨-૨૦૨૭ • વ્યારા</p>
 
-      <button type="button" id="open-text-btn" class="env-open-cta">આમંત્રણ જુઓ • Open Invitation</button>
-      <div class="env-hint">Tap the golden seal to unveil</div>
+      <button type="button" id="open-text-btn" class="env-open-cta">કંકોતરી ખોલો • Open Invitation</button>
+      <div class="env-hint">Tap the crest or button to unveil</div>
     </div>
   </div>
 
@@ -2076,7 +2060,7 @@
           <div class="hero-couple-row">
             <div class="groom-block">
               <h1 class="couple-name">ચિ. ધ્રુવિન</h1>
-              <div class="couple-name-sub">Chi. Dhruvin</div>
+              <div class="couple-name-sub">Dhruvin</div>
             </div>
 
             <div class="varmala-wrap">
@@ -2088,7 +2072,7 @@
 
             <div class="bride-block">
               <div class="couple-name" aria-label="ચિ. દ્રષ્ટિ">ચિ. દ્રષ્ટિ</div>
-              <div class="couple-name-sub">Chi. Drashti</div>
+              <div class="couple-name-sub">Drashti</div>
             </div>
           </div>
 
@@ -2193,7 +2177,7 @@
               આપવા પધારી શોભામાં અભિવૃદ્ધિ કરશોજી.
             </p>
             <p class="en-sub" style="max-width:580px; margin:12px auto 0; font-size:0.95rem;">
-              With the divine grace of our Kuldevi Mataji, Smt. Seemaben &amp; Shri Ghanshyam Kishansheth Soni (Vyara) cordially invite you with family to bless the wedding of their son <strong>Chi. Dhruvin</strong> with <strong>Chi. Drashti</strong>, daughter of Smt. Gayatriben &amp; Shri Vithoba Vamanrao Sonar (Vyara), on Tuesday, 2nd February 2027 (Vikram Samvat 2083, Posh Vad Agiyaras) at Goraj Muhurat.
+              With the divine grace of our Kuldevi Mataji, Smt. Seemaben &amp; Shri Ghanshyam Kishansheth Soni (Vyara) cordially invite you with family to bless the wedding of their son <strong>Dhruvin</strong> with <strong>Drashti</strong>, daughter of Smt. Gayatriben &amp; Shri Vithoba Vamanrao Sonar (Vyara), on Tuesday, 2nd February 2027 (Vikram Samvat 2083, Posh Vad Agiyaras) at Goraj Muhurat.
             </p>
           </div>
         </section>
@@ -2727,86 +2711,50 @@
       }
 
       // ============================================================
-      // 1. WEB AUDIO SYNTH — Soft Auspicious Bell & Gentle Tanpura Drone
+      // 1. WEDDING BACKGROUND MUSIC (music.mp3)
       // ============================================================
-      let audioCtx = null;
-      let droneGain = null;
+      const bgMusic = document.getElementById('bg-music');
+      bgMusic.volume = 0.7;
       let soundOn = false;
-
-      function ensureAudio() {
-        if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return null;
-          audioCtx = new AC();
-        }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        return audioCtx;
-      }
-
-      function playTempleBell() {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        // Soft brass bell partials
-        const freqs = [528, 1056, 1584, 2112];
-        freqs.forEach((f, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = i === 0 ? 'sine' : 'triangle';
-          osc.frequency.setValueAtTime(f, now);
-          const vol = [0.10, 0.045, 0.025, 0.012][i];
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(vol, now + 0.018);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6 / (i * 0.4 + 1));
-          osc.connect(gain).connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 2.8);
-        });
-      }
-
-      function startDrone() {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        if (!droneGain) {
-          droneGain = ctx.createGain();
-          droneGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-          // Warm low Sa-Pa tanpura chord (C3 + G3 + C4)
-          const filter = ctx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.value = 560;
-          [130.81, 196.0, 261.63].forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            osc.type = idx === 2 ? 'sine' : 'triangle';
-            osc.frequency.value = freq;
-            const g = ctx.createGain();
-            g.gain.value = idx === 0 ? 0.35 : idx === 1 ? 0.25 : 0.14;
-            osc.connect(g).connect(filter);
-            osc.start();
-          });
-          filter.connect(droneGain).connect(ctx.destination);
-        }
-        droneGain.gain.cancelScheduledValues(ctx.currentTime);
-        droneGain.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + 1.2);
-      }
-
-      function stopDrone() {
-        if (!droneGain || !audioCtx) return;
-        droneGain.gain.cancelScheduledValues(audioCtx.currentTime);
-        droneGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
-      }
+      let userMuted = false;
 
       const soundToggleBtn = document.getElementById('sound-toggle');
-      soundToggleBtn.addEventListener('click', () => {
-        soundOn = !soundOn;
+
+      function updateSoundUI() {
         soundToggleBtn.setAttribute('aria-pressed', String(soundOn));
         soundToggleBtn.classList.toggle('active', soundOn);
+      }
+
+      async function playWeddingMusic(showFeedback = false) {
+        try {
+          await bgMusic.play();
+          soundOn = true;
+          updateSoundUI();
+          if (showFeedback) showToast('મંગળ સંગીત ચાલુ ♫');
+        } catch (_) {
+          soundOn = false;
+          updateSoundUI();
+          if (showFeedback) showToast('સંગીત ચલાવવા ફરી ટૅપ કરો');
+        }
+      }
+
+      function pauseWeddingMusic(showFeedback = false) {
+        bgMusic.pause();
+        soundOn = false;
+        updateSoundUI();
+        if (showFeedback) showToast('સંગીત બંધ');
+      }
+
+      bgMusic.addEventListener('play', () => { soundOn = true; updateSoundUI(); });
+      bgMusic.addEventListener('pause', () => { soundOn = false; updateSoundUI(); });
+
+      soundToggleBtn.addEventListener('click', () => {
         if (soundOn) {
-          playTempleBell();
-          startDrone();
-          showToast('મંગળ ધ્વનિ ચાલુ ♫');
+          userMuted = true;
+          pauseWeddingMusic(true);
         } else {
-          stopDrone();
-          showToast('ધ્વનિ બંધ');
+          userMuted = false;
+          playWeddingMusic(true);
         }
       });
 
@@ -2957,7 +2905,7 @@
         envelope.classList.add('opening');
         document.body.classList.add('envelope-opened');
         spawnBurst();
-        if (soundOn) playTempleBell();
+        if (!userMuted) playWeddingMusic(false);
         setTimeout(() => {
           envelope.classList.add('opened');
         }, 1050);
