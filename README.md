@@ -7,8 +7,8 @@ Animated digital Gujarati wedding invitation (કંકોતરી) for **Dhruv
 - Background wedding music (`music.mp3`) with autoplay on open and Play/Pause toggle
 - Falling marigold, saffron & rose petals canvas with Pause/Play control
 - Original illustrations & scannable Google Maps QR code (`https://maps.app.goo.gl/BzrpvmjJaEhKxLnr7`)
-- Live countdown to **Hast Melap** (02 Feb 2027, 6:15 PM IST)
-- Interactive guest name personalization (`?to=Name&guests=...`) & WhatsApp sharing
+- WhatsApp share & personalized link (`?to=Name&guests=...`)
 - Filterable **માંગલિક પ્રસંગો** timeline (All / Day 1 / Day 2) with `.ics` Add-to-Calendar export
 - Bilingual Gujarati / English (`EN`) helper toggle
+- Royal antique-gold Jaali & lotus filigree background pattern
 - Print / Save as PDF friendly layout
